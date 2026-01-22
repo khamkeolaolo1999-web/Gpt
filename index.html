@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ร้านเสื้อผ้า KS</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    button { padding: 10px; margin-top: 10px; }
+  </style>
+</head>
+
+<body>
+
+<h1>👕 เสื้อยืด KS</h1>
+<p>ราคา: 199 บาท</p>
+<p>สต๊อกเหลือ: <span id="stock">10</span> ตัว</p>
+
+<label>จำนวนที่ซื้อ:</label>
+<input type="number" id="qty" value="1" min="1">
+
+<br><br>
+<button onclick="buy()">ซื้อสินค้า</button>
+
+<h2>📦 ออเดอร์</h2>
+<ul id="orders"></ul>
+
+<script>
+let stock = 10;
+
+function buy() {
+  let qty = parseInt(document.getElementById("qty").value);
+
+  if (qty > stock) {
+    alert("❌ ของไม่พอ");
+    return;
+  }
+
+  stock -= qty;  // 👈 ตัวสำคัญ
+  document.getElementById("stock").innerText = stock;
+
+  let order = document.createElement("li");
+  order.innerText = "ลูกค้าซื้อ " + qty + " ตัว";
+  document.getElementById("orders").appendChild(order);
+
+  alert("✅ ซื้อสำเร็จ");
+}
+</script>
+
+</body>
+</html>
